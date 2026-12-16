@@ -1,5 +1,5 @@
 # Fluente com Poly
 
-Site do Instituto Poliara para espanhol argentino. Usa a base visual do Doutor Francês, com Manrope, busto cinza, faixas cruzadas e carrosséis. Inclui a bandeira argentina, o Obelisco em degradê, o bloco cultural, a bio da Poly e o mapa em cinco fases.
+Site do Instituto Poliara para DUCLE, SIELE, CELU e espanhol universitário. A página inclui cinco cartões de preparação, bandeira argentina em Full HD, bio ilustrada, mapa e prática guiada.
 
-Execute `npm run build` para gerar o site em `dist/`. Os créditos das imagens estão no rodapé.
+Execute `npm run build` para gerar o site em `dist/`. A prática funciona no navegador e usa quatro cenários com respostas programadas em espanhol.
