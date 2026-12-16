@@ -1,1 +1,8 @@
-{"name":"casa-rio-cerimonial","version":"1.0.0","private":true,"scripts":{"build":"node build.mjs"}}
+{
+  "name": "fluente-com-poly",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
