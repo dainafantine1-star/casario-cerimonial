@@ -16,12 +16,15 @@ for (const track of document.querySelectorAll('.carousel')) {
     if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
     event.preventDefault();
     const direction = event.key === 'ArrowRight' ? 1 : -1;
-    const step = track.firstElementChild.offsetWidth + (parseFloat(getComputedStyle(track).gap) || 16);
-    track.scrollBy({left:direction * step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    track.scrollBy({left:direction * 260,behavior:'smooth'});
   });
 }
 for (const details of document.querySelectorAll('.faq details')) {
   details.addEventListener('toggle', () => {
     if (details.open) for (const other of document.querySelectorAll('.faq details')) if(other !== details) other.open = false;
   });
+}
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver(entries => { for (const entry of entries) if(entry.isIntersecting) { entry.target.classList.add('reveal'); observer.unobserve(entry.target); } },{threshold:.12});
+  for (const item of document.querySelectorAll('.method-copy h2,.method-copy>p,.collage,.section-title,.offer,.product-scene,.guarantee-box,.faq-inner')) observer.observe(item);
 }
