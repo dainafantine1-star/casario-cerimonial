@@ -33,29 +33,6 @@
   color: var(--arg-navy);
 }
 
-.flag-divider {
-  position: relative;
-  min-height: 133px;
-  display: grid;
-  place-items: center;
-  background: #edf6fc;
-  overflow: hidden;
-  isolation: isolate;
-}
-.flag-divider-line {
-  position: absolute;
-  z-index: -1;
-  inset: 50% 0 auto;
-  height: 12px;
-  background: linear-gradient(to bottom, #9ed5fa 33.33%, #fff 33.33% 66.67%, #9ed5fa 66.67%);
-  opacity: .78;
-}
-.flag-divider img {
-  width: 235px;
-  height: 132px;
-  object-fit: contain;
-  display: block;
-}
 
 .exam-fit {
   position: relative;
@@ -68,14 +45,14 @@
 .fit-flag {
   position: absolute;
   z-index: -1;
-  width: min(44vw, 520px);
+  width: clamp(265px, 32vw, 455px);
   height: auto;
-  right: -9%;
-  top: -12%;
-  transform: rotate(13deg);
-  opacity: .13;
+  right: -8%;
+  top: 2px;
+  transform: rotate(20deg) scaleX(-1);
+  opacity: .75;
 }
-.fit-inner { max-width: 1010px; margin: auto; }
+.fit-inner { position: relative; max-width: 1010px; margin: auto; }
 .fit-inner h2 {
   max-width: 590px;
   margin: 0 auto 31px;
@@ -145,8 +122,7 @@
   z-index: -1;
   filter: saturate(.82);
 }
-.bio-flag-left { left: -21%; top: 13%; transform: rotate(-14deg); }
-.bio-flag-right { right: -24%; top: 5%; transform: rotate(13deg); }
+.bio-flag-right { right: -23%; top: 7%; transform: rotate(20deg) scaleX(-1); }
 .bio-bust {
   position: absolute;
   height: 90%;
@@ -302,15 +278,133 @@
   .fit-grid { grid-template-columns: 1fr; gap: 11px; }
   .fit-card-wide { grid-column: auto; }
   .fit-card { padding: 17px 18px; min-height: auto; }
-  .flag-divider { min-height: 108px; }
-  .flag-divider img { width: 190px; height: 107px; }
-  .poly-added .portrait { min-height: 350px; }
+      .poly-added .portrait { min-height: 350px; }
   .bio-bust { height: 94%; }
   .language-lab { padding: 48px 0; }
   .lab-layout { grid-template-columns: 1fr; }
   .chat-log { height: 235px; }
   .chat-form input { font-size: 16px; }
 }
-@media (min-width: 701px) {
-  .flag-divider img { width: 290px; height: 163px; }
+
+/* Centered opening with a portrait stage and an Argentine flag at the edge. */
+.home-centered {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  color: #f4faff;
+  background: radial-gradient(ellipse 75% 78% at 50% 10%, #214d73 0%, #102d49 40%, #081b2e 75%, #071624 100%);
+  padding: 38px 24px 59px;
+}
+.home-city {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('assets/obelisco.webp') no-repeat right center / min(60vw, 730px) auto;
+  mask-image: radial-gradient(ellipse 40% 52% at 89% 51%, #000 12%, transparent 89%);
+  opacity: .17;
+  pointer-events: none;
+}
+.home-flag {
+  position: absolute;
+  z-index: -1;
+  width: clamp(290px, 34vw, 480px);
+  height: auto;
+  top: 13%;
+  right: -6%;
+  transform: rotate(19deg) scaleX(-1);
+  opacity: .92;
+  pointer-events: none;
+}
+.home-content { position: relative; max-width: 1020px; margin: 0 auto; }
+.home-wordmark {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  line-height: 1;
+}
+.home-wordmark>span { font-size: clamp(1.45rem, 2.4vw, 2.1rem); letter-spacing: -.07em; }
+.home-wordmark i { color: #a4d7fa; }
+.home-wordmark small { font-size: .66rem; text-transform: uppercase; letter-spacing: .19em; color: #b2cde3; }
+.home-scene {
+  position: relative;
+  isolation: isolate;
+  width: min(710px, 100%);
+  height: clamp(250px, 28vw, 352px);
+  margin: 23px auto 0;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 0 68%, transparent);
+}
+.home-scene-panel {
+  position: absolute;
+  left: 29%;
+  top: 4%;
+  width: 42%;
+  height: 100%;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #80bde7, #376c96);
+}
+.home-bust {
+  position: absolute;
+  width: clamp(282px, 34vw, 435px);
+  height: auto;
+  left: 50%;
+  top: -35px;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+.home-study-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 24%;
+  min-height: 98px;
+  padding: 13px 16px;
+  border: 1px solid #d8ebfa55;
+  border-radius: 12px;
+  text-align: left;
+  box-shadow: 0 10px 30px #07162433;
+}
+.home-study-card span { font-size: clamp(1rem, 2.35vw, 1.65rem); letter-spacing: -.055em; line-height: 1; }
+.home-study-card small { margin-top: 6px; font-size: clamp(.55rem, 1.2vw, .7rem); line-height: 1.25; }
+.home-study-ducle { left: 9%; top: 18%; transform: rotate(-9deg); background: #a9d4ef; color: #153a5a; }
+.home-study-siele { right: 9%; top: 15%; transform: rotate(8deg); background: #396b95; color: #ecf8ff; }
+.home-study-celu { left: 4%; top: 54%; transform: rotate(-13deg); background: #4c82ad; color: #f3fbff; }
+.home-study-campus { right: 4%; top: 53%; transform: rotate(12deg); background: #b7d8ef; color: #153a5a; }
+.home-copy { position: relative; z-index: 3; margin: -14px auto 0; }
+.home-copy h1 {
+  margin: 0 auto;
+  max-width: 930px;
+  font-size: clamp(2.05rem, 4.5vw, 4.05rem);
+  line-height: 1.05;
+  letter-spacing: -.062em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.home-copy h1 em { color: #a4d7fa; font-weight: 400; }
+.home-copy p {
+  max-width: 555px;
+  margin: 17px auto 0;
+  color: #cfdfed;
+  font-size: clamp(.9rem, 1.5vw, 1rem);
+  line-height: 1.56;
+}
+.home-cta { min-width: 252px; margin-top: 23px; }
+@media (max-width: 700px) {
+  .home-centered { padding: 30px 16px 45px; }
+  .home-scene { margin-top: 18px; height: 245px; }
+  .home-bust { width: 275px; top: -30px; }
+  .home-scene-panel { left: 25%; width: 50%; }
+  .home-study-card { min-height: 73px; padding: 8px; width: 29%; border-radius: 8px; }
+  .home-study-ducle { left: 3%; top: 17%; }
+  .home-study-siele { right: 3%; top: 17%; }
+  .home-study-celu { left: 1%; top: 49%; }
+  .home-study-campus { right: 1%; top: 49%; }
+  .home-flag { width: 215px; right: -79px; top: 10%; opacity: .8; }
+  .home-copy { margin-top: -12px; }
+  .home-copy p { margin-top: 14px; }
+  .home-cta { min-width: 0; max-width: 100%; }
+  .fit-flag { width: 240px; right: -93px; top: 3px; opacity: .58; }
 }
